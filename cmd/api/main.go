@@ -32,7 +32,9 @@ func main() {
 	logger := newLogger(env.logLevel)
 
 	// create the application
-	app := application.Application{}
+	app := application.Application{
+		Logger: logger,
+	}
 
 	// create the http server
 	addr := fmt.Sprintf(":%d", env.port)
