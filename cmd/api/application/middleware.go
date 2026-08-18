@@ -12,6 +12,17 @@ func (app *Application) WrapStandardMiddleware(h http.HandlerFunc) http.Handler 
 	return m
 }
 
+// RequireMethod rejects requests using a different HTTP method than the one allowed.
+func (app *Application) RequireMethod(method string, next http.HandlerFunc) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != method {
+			app.WriteMethodNotAllowedResponse(w, r, "method not allowed")
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
 // LogRequest logs the request information to the application logger
 func (app *Application) LogRequest(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
