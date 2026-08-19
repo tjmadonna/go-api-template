@@ -13,7 +13,7 @@ func (app *Application) WrapStandardMiddleware(h http.HandlerFunc) http.Handler 
 }
 
 // RequireMethod rejects requests using a different HTTP method than the one allowed.
-func (app *Application) RequireMethod(method string, next http.HandlerFunc) http.Handler {
+func (app *Application) RequireMethod(method string, next http.HandlerFunc) http.HandlerFunc {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != method {
 			app.WriteMethodNotAllowedResponse(w, r, "method not allowed")
