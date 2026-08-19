@@ -62,7 +62,7 @@ func parseEnv(path string) (env, error) {
 	// parse the port number
 	portStr := configMap["PORT"]
 	port, err := strconv.Atoi(portStr)
-	if err != nil || port < 1024 || port > 6553 {
+	if err != nil || port < 1024 || port > 65535 {
 		errs = append(errs, fmt.Sprintf("invalid PORT: %s", portStr))
 	}
 
@@ -71,7 +71,8 @@ func parseEnv(path string) (env, error) {
 	}
 
 	return env{
-		port: port,
+		logLevel: logLevel,
+		port:     port,
 	}, nil
 }
 
